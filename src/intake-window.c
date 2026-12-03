@@ -21,11 +21,14 @@
 #include "config.h"
 
 #include "intake-window.h"
+
+#include "views/nutrition/intake-nutrition-view.h"
 #include "views/profile/intake-profile-view.h"
+#include "views/progress/intake-progress-view.h"
 
 struct _IntakeWindow
 {
-	AdwApplicationWindow  parent_instance;
+  AdwApplicationWindow parent_instance;
 };
 
 G_DEFINE_FINAL_TYPE (IntakeWindow, intake_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -33,14 +36,16 @@ G_DEFINE_FINAL_TYPE (IntakeWindow, intake_window, ADW_TYPE_APPLICATION_WINDOW)
 static void
 intake_window_class_init (IntakeWindowClass *klass)
 {
-	GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
-
-	g_type_ensure (INTAKE_TYPE_PROFILE_VIEW);
-	gtk_widget_class_set_template_from_resource (widget_class, "/org/riese/intake/intake-window.ui");
+  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
+  g_type_ensure (INTAKE_TYPE_NUTRITION_VIEW);
+  g_type_ensure (INTAKE_TYPE_PROGRESS_VIEW);
+  g_type_ensure (INTAKE_TYPE_PROFILE_VIEW);
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/riese/intake/intake-window.ui");
 }
 
 static void
 intake_window_init (IntakeWindow *self)
 {
-	gtk_widget_init_template (GTK_WIDGET (self));
+  gtk_widget_init_template (GTK_WIDGET (self));
 }
+

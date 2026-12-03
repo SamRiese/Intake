@@ -1,0 +1,12 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeProgressView: Adw.Bin {
+  child: Label label {
+    label: _("Progress");
+
+    styles [
+      "title-1",
+    ]
+  };
+}

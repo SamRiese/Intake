@@ -1,7 +1,7 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $IntakeWindow : Adw.ApplicationWindow {
+template $IntakeWindow: Adw.ApplicationWindow {
   title: _("Intake");
   default-width: 800;
   default-height: 600;
@@ -12,22 +12,26 @@ template $IntakeWindow : Adw.ApplicationWindow {
 
     content: Adw.ViewStack stack {
       Adw.ViewStackPage {
-        name: "hello";
-        title: _("Hello");
-        icon-name: "go-home-symbolic";
-        child: Label label {
-          label: _("Hello, World!");
+        name: "nutrition";
+        title: _("Nutrition");
+        icon-name: "x-office-calendar-symbolic";
 
-          styles [
-            "title-1",
-          ]
-        };
+        child: $IntakeNutritionView {};
+      }
+
+      Adw.ViewStackPage {
+        name: "progress";
+        title: _("Progress");
+        icon-name: "x-office-spreadsheet-symbolic";
+
+        child: $IntakeProgressView {};
       }
 
       Adw.ViewStackPage {
         name: "profile";
         title: _("Profile");
         icon-name: "avatar-default-symbolic";
+
         child: $IntakeProfileView {};
       }
     };

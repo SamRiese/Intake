@@ -2,11 +2,15 @@ intake_sources = [
   'main.c',
   'intake-application.c',
   'intake-window.c',
+  'views/nutrition/intake-nutrition-view.c',
+  'views/progress/intake-progress-view.c',
   'views/profile/intake-profile-view.c',
 ]
 
 blueprint_input = files(
   'intake-window.blp',
+  'views/nutrition/intake-nutrition-view.blp',
+  'views/progress/intake-progress-view.blp',
   'views/profile/intake-profile-view.blp',
 )
 

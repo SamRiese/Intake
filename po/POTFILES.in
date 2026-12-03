@@ -6,4 +6,6 @@ data/org.riese.intake.gschema.xml
 src/main.c
 src/intake-window.c
 src/intake-window.blp
+src/views/nutrition/intake-nutrition-view.blp
+src/views/progress/intake-progress-view.blp
 src/views/profile/intake-profile-view.blp

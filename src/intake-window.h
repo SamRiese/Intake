@@ -24,8 +24,9 @@
 
 G_BEGIN_DECLS
 
-#define INTAKE_TYPE_WINDOW (intake_window_get_type())
+#define INTAKE_TYPE_WINDOW (intake_window_get_type ())
 
 G_DECLARE_FINAL_TYPE (IntakeWindow, intake_window, INTAKE, WINDOW, AdwApplicationWindow)
 
 G_END_DECLS
+

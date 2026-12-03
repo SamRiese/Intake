@@ -24,11 +24,12 @@
 
 G_BEGIN_DECLS
 
-#define INTAKE_TYPE_APPLICATION (intake_application_get_type())
+#define INTAKE_TYPE_APPLICATION (intake_application_get_type ())
 
 G_DECLARE_FINAL_TYPE (IntakeApplication, intake_application, INTAKE, APPLICATION, AdwApplication)
 
-IntakeApplication *intake_application_new (const char        *application_id,
-                                           GApplicationFlags  flags);
+IntakeApplication *intake_application_new (const char *application_id,
+                                           GApplicationFlags flags);
 
 G_END_DECLS
+

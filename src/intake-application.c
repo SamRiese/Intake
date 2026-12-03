@@ -26,98 +26,99 @@
 
 struct _IntakeApplication
 {
-	AdwApplication parent_instance;
+  AdwApplication parent_instance;
 };
 
 G_DEFINE_FINAL_TYPE (IntakeApplication, intake_application, ADW_TYPE_APPLICATION)
 
 IntakeApplication *
-intake_application_new (const char        *application_id,
-                        GApplicationFlags  flags)
+intake_application_new (const char *application_id,
+                        GApplicationFlags flags)
 {
-	g_return_val_if_fail (application_id != NULL, NULL);
+  g_return_val_if_fail (application_id != NULL, NULL);
 
-	return g_object_new (INTAKE_TYPE_APPLICATION,
-	                     "application-id", application_id,
-	                     "flags", flags,
-	                     "resource-base-path", "/org/riese/intake",
-	                     NULL);
+  return g_object_new (INTAKE_TYPE_APPLICATION,
+                       "application-id", application_id,
+                       "flags", flags,
+                       "resource-base-path", "/org/riese/intake",
+                       NULL);
 }
 
 static void
 intake_application_activate (GApplication *app)
 {
-	GtkWindow *window;
+  GtkWindow *window;
 
-	g_assert (INTAKE_IS_APPLICATION (app));
+  g_assert (INTAKE_IS_APPLICATION (app));
 
-	window = gtk_application_get_active_window (GTK_APPLICATION (app));
+  window = gtk_application_get_active_window (GTK_APPLICATION (app));
 
-	if (window == NULL)
-		window = g_object_new (INTAKE_TYPE_WINDOW,
-		                       "application", app,
-		                       NULL);
+  if (window == NULL)
+    window = g_object_new (INTAKE_TYPE_WINDOW,
+                           "application", app,
+                           NULL);
 
-	gtk_window_present (window);
+  gtk_window_present (window);
 }
 
 static void
 intake_application_class_init (IntakeApplicationClass *klass)
 {
-	GApplicationClass *app_class = G_APPLICATION_CLASS (klass);
+  GApplicationClass *app_class = G_APPLICATION_CLASS (klass);
 
-	app_class->activate = intake_application_activate;
+  app_class->activate = intake_application_activate;
 }
 
 static void
 intake_application_about_action (GSimpleAction *action,
-                                 GVariant      *parameter,
-                                 gpointer       user_data)
+                                 GVariant *parameter,
+                                 gpointer user_data)
 {
-	static const char *developers[] = {"Riese", NULL};
-	IntakeApplication *self = user_data;
-	GtkWindow *window = NULL;
+  static const char *developers[] = { "Riese", NULL };
+  IntakeApplication *self = user_data;
+  GtkWindow *window = NULL;
 
-	g_assert (INTAKE_IS_APPLICATION (self));
+  g_assert (INTAKE_IS_APPLICATION (self));
 
-	window = gtk_application_get_active_window (GTK_APPLICATION (self));
+  window = gtk_application_get_active_window (GTK_APPLICATION (self));
 
-	adw_show_about_dialog (GTK_WIDGET (window),
-	                       "application-name", "Intake",
-	                       "application-icon", "org.riese.intake",
-	                       "developer-name", "Riese",
-	                       "translator-credits", _("translator-credits"),
-	                       "version", "0.1.0",
-	                       "developers", developers,
-	                       "copyright", "© 2026 Riese",
-	                       NULL);
+  adw_show_about_dialog (GTK_WIDGET (window),
+                         "application-name", "Intake",
+                         "application-icon", "org.riese.intake",
+                         "developer-name", "Riese",
+                         "translator-credits", _ ("translator-credits"),
+                         "version", "0.1.0",
+                         "developers", developers,
+                         "copyright", "© 2026 Riese",
+                         NULL);
 }
 
 static void
 intake_application_quit_action (GSimpleAction *action,
-                                GVariant      *parameter,
-                                gpointer       user_data)
+                                GVariant *parameter,
+                                gpointer user_data)
 {
-	IntakeApplication *self = user_data;
+  IntakeApplication *self = user_data;
 
-	g_assert (INTAKE_IS_APPLICATION (self));
+  g_assert (INTAKE_IS_APPLICATION (self));
 
-	g_application_quit (G_APPLICATION (self));
+  g_application_quit (G_APPLICATION (self));
 }
 
 static const GActionEntry app_actions[] = {
-	{ "quit", intake_application_quit_action },
-	{ "about", intake_application_about_action },
+  { "quit", intake_application_quit_action },
+  { "about", intake_application_about_action },
 };
 
 static void
 intake_application_init (IntakeApplication *self)
 {
-	g_action_map_add_action_entries (G_ACTION_MAP (self),
-	                                 app_actions,
-	                                 G_N_ELEMENTS (app_actions),
-	                                 self);
-	gtk_application_set_accels_for_action (GTK_APPLICATION (self),
-	                                       "app.quit",
-	                                       (const char *[]) { "<primary>q", NULL });
+  g_action_map_add_action_entries (G_ACTION_MAP (self),
+                                   app_actions,
+                                   G_N_ELEMENTS (app_actions),
+                                   self);
+  gtk_application_set_accels_for_action (GTK_APPLICATION (self),
+                                         "app.quit",
+                                         (const char *[]) { "<primary>q", NULL });
 }
+

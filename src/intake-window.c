@@ -23,6 +23,7 @@
 #include "intake-window.h"
 
 #include "views/nutrition/intake-nutrition-view.h"
+#include "views/nutrition/intake-food-page.h"
 #include "views/profile/intake-profile-view.h"
 #include "views/progress/intake-progress-view.h"
 
@@ -38,6 +39,7 @@ intake_window_class_init (IntakeWindowClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
   g_type_ensure (INTAKE_TYPE_NUTRITION_VIEW);
+  g_type_ensure (INTAKE_TYPE_FOOD_PAGE);
   g_type_ensure (INTAKE_TYPE_PROGRESS_VIEW);
   g_type_ensure (INTAKE_TYPE_PROFILE_VIEW);
   gtk_widget_class_set_template_from_resource (widget_class, "/org/riese/intake/intake-window.ui");

@@ -2,11 +2,230 @@ using Gtk 4.0;
 using Adw 1;
 
 template $IntakeNutritionView: Adw.Bin {
-  child: Label label {
-    label: _("Nutrition");
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
 
-    styles [
-      "title-1",
-    ]
-  };
+      title-widget: Adw.Clamp {
+        hexpand: true;
+        maximum-size: 600;
+        tightening-threshold: 400;
+
+        child: CenterBox {
+          start-widget: Button {
+            icon-name: "go-previous-symbolic";
+            tooltip-text: _("Previous Day");
+          };
+
+          center-widget: MenuButton {
+            always-show-arrow: true;
+            tooltip-text: _("Choose Date");
+
+            child: Adw.WindowTitle day_title {
+              title: _("Monday, Dec 7");
+            };
+
+            popover: Popover {
+              child: Calendar day_calendar {};
+            };
+          };
+
+          end-widget: Button {
+            icon-name: "go-next-symbolic";
+            tooltip-text: _("Next Day");
+          };
+        };
+      };
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 600;
+        tightening-threshold: 400;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 24;
+          margin-top: 12;
+          margin-bottom: 24;
+          margin-start: 12;
+          margin-end: 12;
+
+          Box {
+            orientation: vertical;
+
+            styles [
+              "card",
+            ]
+
+            Box {
+              orientation: vertical;
+              spacing: 16;
+              margin-top: 16;
+              margin-bottom: 16;
+              margin-start: 16;
+              margin-end: 16;
+
+              Box {
+                orientation: vertical;
+                halign: center;
+
+                Label left_label {
+                  label: "1240";
+                  styles [
+                    "title-1",
+                    "numeric",
+                  ]
+                }
+
+                Label left_caption {
+                  label: _("kcal left");
+
+                  styles [
+                    "caption",
+                    "dim-label",
+                  ]
+                }
+              }
+
+              Box {
+                orientation: vertical;
+                spacing: 6;
+
+                ProgressBar calories_bar {}
+
+                Label goal_label {
+                  label: "1900 kcal";
+                  halign: center;
+
+                  styles [
+                    "caption",
+                    "dim-label",
+                    "numeric",
+                  ]
+                }
+              }
+
+              Separator {}
+
+              Box {
+                homogeneous: true;
+
+                Box {
+                  orientation: vertical;
+
+                  Label carbs_label {
+                  label: "100 g";
+                    styles [
+                      "title-4",
+                      "numeric",
+                    ]
+                  }
+
+                  Label {
+                    label: _("Carbs");
+
+                    styles [
+                      "caption",
+                      "dim-label",
+                    ]
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+
+                  Label protein_label {
+                    label: "100 g";
+                    styles [
+                      "title-4",
+                      "numeric",
+                    ]
+                  }
+
+                  Label {
+                    label: _("Protein");
+
+                    styles [
+                      "caption",
+                      "dim-label",
+                    ]
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+
+                  Label fat_label {
+                    label: "100 g";
+                    styles [
+                      "title-4",
+                      "numeric",
+                    ]
+                  }
+
+                  Label {
+                    label: _("Fat");
+
+                    styles [
+                      "caption",
+                      "dim-label",
+                    ]
+                  }
+                }
+              }
+            }
+          }
+
+          ListBox {
+            selection-mode: none;
+
+            styles [
+              "boxed-list-separate",
+            ]
+
+            Adw.ActionRow food_row {
+              title: _("Food");
+              subtitle: _("0 kcal");
+              activatable: true;
+              action-name: "navigation.push";
+              action-target: "'food'";
+
+              [prefix]
+              Image {
+                icon-name: "emoji-food-symbolic";
+              }
+
+              [suffix]
+              Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+
+            Adw.ActionRow activity_row {
+              title: _("Activity");
+              subtitle: _("0 kcal");
+              activatable: true;
+              action-name: "navigation.push";
+              action-target: "'activity'";
+
+              [prefix]
+              Image {
+                icon-name: "emoji-activities-symbolic";
+              }
+
+              [suffix]
+              Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+          }
+        };
+      };
+    };
+  }
 }

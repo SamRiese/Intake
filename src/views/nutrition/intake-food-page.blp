@@ -1,0 +1,105 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeFoodPage: Adw.NavigationPage {
+  tag: "food";
+  title: _("Food");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 600;
+        tightening-threshold: 400;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 24;
+          margin-top: 12;
+          margin-bottom: 24;
+          margin-start: 12;
+          margin-end: 12;
+
+          Box {
+            orientation: vertical;
+            halign: center;
+
+            Label total_label {
+              label: "994";
+
+              styles [
+                "title-1",
+                "numeric",
+              ]
+            }
+
+            Label {
+              label: _("kcal eaten");
+
+              styles [
+                "caption",
+                "dim-label",
+              ]
+            }
+          }
+
+          ListBox food_list {
+            selection-mode: none;
+            row-activated => $on_food_list_row_activated();
+
+            styles [
+              "boxed-list",
+            ]
+
+            Adw.ActionRow {
+              title: "Pasta with tomato sauce";
+              subtitle: "300 g";
+              activatable: true;
+
+              [suffix]
+              Label {
+                label: "480 kcal";
+
+                styles [
+                  "dim-label",
+                  "numeric",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Pasta with tomato sauce";
+              subtitle: "300 g";
+              activatable: true;
+
+              [suffix]
+              Label {
+                label: "480 kcal";
+
+                styles [
+                  "dim-label",
+                  "numeric",
+                ]
+              }
+            }
+          }
+        };
+      };
+    };
+
+    [bottom]
+    ActionBar {
+      [center]
+      Button {
+        child: Adw.ButtonContent {
+          icon-name: "list-add-symbolic";
+          label: _("Add Food");
+        };
+      }
+    }
+  };
+}

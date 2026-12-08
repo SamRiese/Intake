@@ -3,43 +3,51 @@ using Adw 1;
 
 template $IntakeWindow: Adw.ApplicationWindow {
   title: _("Intake");
-  default-width: 800;
-  default-height: 600;
+  default-width: 400;
+  default-height: 800;
 
-  content: Adw.ToolbarView {
-    [top]
-    Adw.HeaderBar {}
+  content: Adw.NavigationView navigation_view {
+    Adw.NavigationPage {
+      title: _("Intake");
 
-    content: Adw.ViewStack stack {
-      Adw.ViewStackPage {
-        name: "nutrition";
-        title: _("Nutrition");
-        icon-name: "x-office-calendar-symbolic";
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {}
 
-        child: $IntakeNutritionView {};
-      }
+        content: Adw.ViewStack stack {
+          Adw.ViewStackPage {
+            name: "nutrition";
+            title: _("Today");
+            icon-name: "x-office-calendar-symbolic";
 
-      Adw.ViewStackPage {
-        name: "progress";
-        title: _("Progress");
-        icon-name: "x-office-spreadsheet-symbolic";
+            child: $IntakeNutritionView {};
+          }
 
-        child: $IntakeProgressView {};
-      }
+          Adw.ViewStackPage {
+            name: "progress";
+            title: _("Progress");
+            icon-name: "strength-bars-1-symbolic";
 
-      Adw.ViewStackPage {
-        name: "profile";
-        title: _("Profile");
-        icon-name: "avatar-default-symbolic";
+            child: $IntakeProgressView {};
+          }
 
-        child: $IntakeProfileView {};
-      }
-    };
+          Adw.ViewStackPage {
+            name: "profile";
+            title: _("Profile");
+            icon-name: "avatar-default-symbolic";
 
-    [bottom]
-    Adw.ViewSwitcherBar {
-      stack: stack;
-      reveal: true;
+            child: $IntakeProfileView {};
+          }
+        };
+
+        [bottom]
+        Adw.ViewSwitcherBar {
+          stack: stack;
+          reveal: true;
+        }
+      };
     }
+
+    $IntakeFoodPage {}
   };
 }

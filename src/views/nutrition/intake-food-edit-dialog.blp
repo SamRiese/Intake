@@ -1,0 +1,97 @@
+	using Gtk 4.0;
+using Adw 1;
+
+template $IntakeFoodEditDialog: Adw.Dialog {
+  title: "Pasta with tomato sauce";
+  content-width: 400;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.SpinRow amount_row {
+          title: _("Amount");
+          digits: 0;
+
+          adjustment: Adjustment {
+            lower: 1;
+            upper: 50;
+            step-increment: 1;
+            value: 1;
+          };
+        }
+
+        Adw.ActionRow unit_row {
+          title: _("Unit");
+          subtitle: "300 g";
+
+          [suffix]
+          Adw.ToggleGroup unit_group {
+            valign: center;
+            active-name: "servings";
+
+            Adw.Toggle {
+              name: "servings";
+              label: _("Servings");
+            }
+
+            Adw.Toggle {
+              name: "grams";
+              label: _("Grams");
+            }
+          }
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.ActionRow kcal_row {
+          title: _("Calories");
+          subtitle: "480 kcal";
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow carbs_row {
+          title: _("Carbs");
+          subtitle: "88 g";
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow protein_row {
+          title: _("Protein");
+          subtitle: "16 g";
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow fat_row {
+          title: _("Fat");
+          subtitle: "8 g";
+
+          styles [
+            "property",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.ButtonRow remove_row {
+          title: _("Remove Entry");
+
+          styles [
+            "destructive-action",
+          ]
+        }
+      }
+    };
+  };
+}

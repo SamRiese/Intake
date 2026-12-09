@@ -6,14 +6,14 @@
 
 struct _IntakeFoodPage
 {
-  AdwNavigationPage parent_instance;
+  AdwBin parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (IntakeFoodPage, intake_food_page, ADW_TYPE_NAVIGATION_PAGE)
+G_DEFINE_FINAL_TYPE (IntakeFoodPage, intake_food_page, ADW_TYPE_BIN)
 
 static void
-on_food_list_row_activated (IntakeFoodPage *self,
-                            GtkListBoxRow  *row)
+on_edit_button_clicked (IntakeFoodPage *self,
+                            GtkButton  *button)
 {
   IntakeFoodEditDialog *dialog = intake_food_edit_dialog_new ();
 
@@ -28,7 +28,7 @@ intake_food_page_class_init (IntakeFoodPageClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class,
                                                "/org/riese/intake/views/nutrition/intake-food-page.ui");
 
-  gtk_widget_class_bind_template_callback (widget_class, on_food_list_row_activated);
+  gtk_widget_class_bind_template_callback (widget_class, on_edit_button_clicked);
 }
 
 static void

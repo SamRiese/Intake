@@ -1,0 +1,303 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeActivityPage: Adw.Bin {
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 1280;
+
+        child: Box {
+          orientation: vertical;
+          spacing: 12;
+          margin-start: 12;
+          margin-end: 12;
+
+          Box {
+            orientation: vertical;
+            halign: center;
+
+            Label total_label {
+              label: "994";
+              margin-top: 12;
+
+              styles [
+                "title-1",
+                "numeric",
+              ]
+            }
+
+            Label {
+              label: _("kcal burned");
+              margin-bottom: 12;
+
+              styles [
+                "caption",
+                "dim-label",
+              ]
+            }
+          }
+
+          ListBox activity_list {
+            selection-mode: none;
+
+            styles [
+              "boxed-list",
+            ]
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                clicked => $on_remove_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_edit_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_delete_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+            Adw.ActionRow {
+              title: "Running";
+              subtitle: "400 kcal";
+
+              [suffix]
+              Button {
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Edit");
+                // clicked => $on_delete_button_clicked();
+                valign: center;
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+
+          }
+        };
+      };
+    };
+
+    [bottom]
+    Button {
+      label: _("Add");
+      halign: center;
+      margin-top: 12;
+      margin-bottom: 12;
+      clicked => $on_add_button_clicked();
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
+    }
+  }
+}

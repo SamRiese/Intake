@@ -48,6 +48,16 @@ template $IntakeWindow: Adw.ApplicationWindow {
       };
     }
 
-    $IntakeFoodPage {}
+    Adw.NavigationPage {
+      tag: "food";
+      title: _("Food");
+      child: $IntakeFoodPage {};
+    }
+
+    Adw.NavigationPage {
+      tag: "activity";
+      title: _("Activities");
+      child: $IntakeActivityPage {};
+    }
   };
 }

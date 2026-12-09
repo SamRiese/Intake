@@ -1,9 +1,9 @@
-	using Gtk 4.0;
+using Gtk 4.0;
 using Adw 1;
 
 template $IntakeFoodEditDialog: Adw.Dialog {
   title: "Pasta with tomato sauce";
-  content-width: 400;
+  content-width: 600;
 
   child: Adw.ToolbarView {
     [top]
@@ -46,6 +46,8 @@ template $IntakeFoodEditDialog: Adw.Dialog {
       }
 
       Adw.PreferencesGroup {
+        description: _("Details");
+
         Adw.ActionRow kcal_row {
           title: _("Calories");
           subtitle: "480 kcal";

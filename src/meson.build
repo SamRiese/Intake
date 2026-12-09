@@ -5,6 +5,8 @@ intake_sources = [
   'views/nutrition/intake-nutrition-view.c',
   'views/nutrition/intake-food-page.c',
   'views/nutrition/intake-food-edit-dialog.c',
+  'views/nutrition/intake-activity-page.c',
+  'views/nutrition/intake-activity-add-dialog.c',
   'views/progress/intake-progress-view.c',
   'views/profile/intake-profile-view.c',
 ]
@@ -14,6 +16,8 @@ blueprint_input = files(
   'views/nutrition/intake-nutrition-view.blp',
   'views/nutrition/intake-food-page.blp',
   'views/nutrition/intake-food-edit-dialog.blp',
+  'views/nutrition/intake-activity-page.blp',
+  'views/nutrition/intake-activity-add-dialog.blp',
   'views/progress/intake-progress-view.blp',
   'views/profile/intake-profile-view.blp',
 )

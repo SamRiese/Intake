@@ -1,11 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $IntakeFoodPage: Adw.NavigationPage {
-  tag: "food";
-  title: _("Food");
-
-  child: Adw.ToolbarView {
+template $IntakeFoodPage: Adw.Bin {
+  Adw.ToolbarView {
     [top]
     Adw.HeaderBar {}
 
@@ -13,14 +10,11 @@ template $IntakeFoodPage: Adw.NavigationPage {
       hscrollbar-policy: never;
 
       child: Adw.Clamp {
-        maximum-size: 600;
-        tightening-threshold: 400;
+        maximum-size: 1280;
 
         child: Box {
           orientation: vertical;
-          spacing: 24;
-          margin-top: 12;
-          margin-bottom: 24;
+          spacing: 12;
           margin-start: 12;
           margin-end: 12;
 
@@ -30,6 +24,7 @@ template $IntakeFoodPage: Adw.NavigationPage {
 
             Label total_label {
               label: "994";
+              margin-top: 12;
 
               styles [
                 "title-1",
@@ -39,6 +34,7 @@ template $IntakeFoodPage: Adw.NavigationPage {
 
             Label {
               label: _("kcal eaten");
+              margin-bottom: 12;
 
               styles [
                 "caption",
@@ -49,7 +45,6 @@ template $IntakeFoodPage: Adw.NavigationPage {
 
           ListBox food_list {
             selection-mode: none;
-            row-activated => $on_food_list_row_activated();
 
             styles [
               "boxed-list",
@@ -57,32 +52,34 @@ template $IntakeFoodPage: Adw.NavigationPage {
 
             Adw.ActionRow {
               title: "Pasta with tomato sauce";
-              subtitle: "300 g";
-              activatable: true;
+              subtitle: "300 g · 400 kcal";
 
               [suffix]
-              Label {
-                label: "480 kcal";
+              Button {
+                icon-name: "document-edit-symbolic";
+                tooltip-text: _("Edit");
+                clicked => $on_edit_button_clicked();
+                valign: center;
 
                 styles [
-                  "dim-label",
-                  "numeric",
+                  "flat",
                 ]
               }
             }
 
             Adw.ActionRow {
               title: "Pasta with tomato sauce";
-              subtitle: "300 g";
-              activatable: true;
+              subtitle: "300 g · 400 kcal";
 
               [suffix]
-              Label {
-                label: "480 kcal";
+              Button {
+                icon-name: "document-edit-symbolic";
+                tooltip-text: _("Edit");
+                clicked => $on_edit_button_clicked();
+                valign: center;
 
                 styles [
-                  "dim-label",
-                  "numeric",
+                  "flat",
                 ]
               }
             }
@@ -92,14 +89,16 @@ template $IntakeFoodPage: Adw.NavigationPage {
     };
 
     [bottom]
-    ActionBar {
-      [center]
-      Button {
-        child: Adw.ButtonContent {
-          icon-name: "list-add-symbolic";
-          label: _("Add Food");
-        };
-      }
+    Button {
+      label: _("Add Food");
+      halign: center;
+      margin-top: 12;
+      margin-bottom: 12;
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
     }
-  };
+  }
 }

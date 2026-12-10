@@ -92,7 +92,7 @@ template $IntakeNutritionView: Adw.Bin {
 
                 styles [
                   "caption",
-                  "dim-label",
+                  "dimmed",
                 ]
               }
             }
@@ -101,7 +101,9 @@ template $IntakeNutritionView: Adw.Bin {
               orientation: vertical;
               spacing: 6;
 
-              ProgressBar calories_bar {}
+              ProgressBar calories_bar {
+                fraction: 0.75;
+              }
 
               Label goal_label {
                 label: "1900 kcal";
@@ -109,7 +111,7 @@ template $IntakeNutritionView: Adw.Bin {
 
                 styles [
                   "caption",
-                  "dim-label",
+                  "dimmed",
                   "numeric",
                 ]
               }
@@ -137,7 +139,7 @@ template $IntakeNutritionView: Adw.Bin {
 
                   styles [
                     "caption",
-                    "dim-label",
+                    "dimmed",
                   ]
                 }
               }
@@ -159,7 +161,7 @@ template $IntakeNutritionView: Adw.Bin {
 
                   styles [
                     "caption",
-                    "dim-label",
+                    "dimmed",
                   ]
                 }
               }
@@ -181,7 +183,7 @@ template $IntakeNutritionView: Adw.Bin {
 
                   styles [
                     "caption",
-                    "dim-label",
+                    "dimmed",
                   ]
                 }
               }
@@ -215,7 +217,7 @@ template $IntakeNutritionView: Adw.Bin {
           }
 
           Adw.ActionRow activity_row {
-            title: _("Activity");
+            title: _("Activities");
             subtitle: "0 kcal";
             activatable: true;
             action-name: "navigation.push";

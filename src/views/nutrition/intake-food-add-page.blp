@@ -21,24 +21,9 @@ template $IntakeFoodAddPage: Adw.Bin {
           margin-end: 12;
           spacing: 12;
 
-          Box {
-            spacing: 6;
-
-            SearchEntry search_entry {
-              hexpand: true;
-              placeholder-text: _("Search food");
-            }
-
-            Button {
-              icon-name: "qr-code-symbolic";
-              tooltip-text: _("Scan Barcode");
-              action-name: "navigation.push";
-              action-target: "'food-scan'";
-
-              styles [
-                "flat",
-              ]
-            }
+          SearchEntry search_entry {
+            hexpand: true;
+            placeholder-text: _("Search food");
           }
 
           Box {
@@ -80,6 +65,21 @@ template $IntakeFoodAddPage: Adw.Bin {
           }
         }
       }
+    }
+
+    [bottom]
+    Button {
+      label: _("Scan");
+      halign: center;
+      margin-top: 12;
+      margin-bottom: 12;
+      action-name: "navigation.push";
+      action-target: "'food-scan'";
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
     }
   }
 }

@@ -24,6 +24,8 @@
 #include "intake-application.h"
 #include "intake-window.h"
 
+#include "intake-preferences-dialog.h"
+
 struct _IntakeApplication
 {
   AdwApplication parent_instance;
@@ -105,20 +107,33 @@ intake_application_quit_action (GSimpleAction *action,
   g_application_quit (G_APPLICATION (self));
 }
 
+static void
+intake_application_preferences_action (GSimpleAction *action,
+                                       GVariant *parameter,
+                                       gpointer user_data)
+{
+  IntakeApplication *self = user_data;
+  GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (self));
+  IntakePreferencesDialog *dialog = intake_preferences_dialog_new ();
+
+  adw_dialog_present (ADW_DIALOG (dialog), GTK_WIDGET (window));
+}
+
 static const GActionEntry app_actions[] = {
   { "quit", intake_application_quit_action },
   { "about", intake_application_about_action },
+  { "preferences", intake_application_preferences_action},
 };
 
-static void
-intake_application_init (IntakeApplication *self)
-{
-  g_action_map_add_action_entries (G_ACTION_MAP (self),
-                                   app_actions,
-                                   G_N_ELEMENTS (app_actions),
-                                   self);
-  gtk_application_set_accels_for_action (GTK_APPLICATION (self),
-                                         "app.quit",
-                                         (const char *[]) { "<primary>q", NULL });
-}
+  static void
+  intake_application_init (IntakeApplication * self)
+  {
+    g_action_map_add_action_entries (G_ACTION_MAP (self),
+                                     app_actions,
+                                     G_N_ELEMENTS (app_actions),
+                                     self);
+    gtk_application_set_accels_for_action (GTK_APPLICATION (self),
+                                           "app.quit",
+                                           (const char *[]) { "<primary>q", NULL });
+  }
 

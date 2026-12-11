@@ -38,14 +38,6 @@ template $IntakeWindow: Adw.ApplicationWindow {
 
             child: $IntakeProgressView {};
           }
-
-          Adw.ViewStackPage {
-            name: "profile";
-            title: _("Profile");
-            icon-name: "avatar-default-symbolic";
-
-            child: $IntakeProfileView {};
-          }
         };
 
         [bottom]
@@ -86,3 +78,16 @@ template $IntakeWindow: Adw.ApplicationWindow {
   };
 }
 
+menu main_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_About Intake");
+      action: "app.about";
+    }
+  }
+}

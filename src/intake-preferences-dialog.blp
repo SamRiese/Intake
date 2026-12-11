@@ -1,0 +1,97 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakePreferencesDialog: Adw.PreferencesDialog {
+  Adw.PreferencesPage {
+    Adw.PreferencesGroup {
+      title: _("Profile");
+
+    Adw.SpinRow year_row {
+        title: _("Year of Birth");
+        digits: 0;
+
+        adjustment: Adjustment {
+          lower: 1900;
+          upper: 2013;
+          step-increment: 1;
+        };
+      }
+
+
+      Adw.ComboRow {
+        title: _("Sex");
+
+        model: StringList {
+          strings [
+            _("Female"),
+            _("Male"),
+          ]
+        }
+      }
+
+      Adw.SpinRow height_row {
+        title: _("Height in cm");
+        digits: 0;
+
+        adjustment: Adjustment {
+          lower: 50;
+          upper: 300;
+          step-increment: 1;
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Daily Target");
+
+      Adw.SwitchRow switch_row {
+        title: _("Automatic Target");
+        active: true;
+      }
+
+      Adw.ActionRow calculated_row {
+        title: _("Calories per Day");
+        subtitle: "2240 kcal";
+        visible: bind switch_row.active;
+      }
+
+      Adw.SpinRow manual_row {
+        title: _("Calories per Day");
+        digits: 0;
+        visible: bind switch_row.active inverted;
+
+        adjustment: Adjustment {
+          lower: 1000;
+          upper: 5000;
+          step-increment: 1;
+        };
+      }
+
+      Adw.ActionRow goal_row {
+        title: _("Goal");
+        subtitle: _("FooBar");
+        activatable: true;
+        visible: bind switch_row.active;
+        // activated => $on_goal_row_activated();
+
+        [suffix]
+        Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+
+      Adw.ActionRow activity_row {
+        title: _("Activity Level");
+        subtitle: _("FooBar");
+        activatable: true;
+        visible: bind switch_row.active;
+        // activated => $on_activity_row_activated();
+
+        [suffix]
+        Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeFoodScanPage: Adw.Bin {
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 1280;
+
+        child: Box {
+          orientation: vertical;
+          // valign: start;
+          // margin-top: 12;
+          // margin-bottom: 12;
+          // margin-start: 12;
+          // margin-end: 12;
+          // spacing: 12;
+          Label {
+            label: _("Camera");
+            valign: center;
+            styles ["header"]
+          }
+
+        }
+      }
+    }
+  }
+}

@@ -12,7 +12,15 @@ template $IntakeWindow: Adw.ApplicationWindow {
 
       child: Adw.ToolbarView {
         [top]
-        Adw.HeaderBar {}
+        Adw.HeaderBar {
+          [end]
+          MenuButton {
+            primary: true;
+            icon-name: "open-menu-symbolic";
+            tooltip-text: _("Main Menu");
+            menu-model: main_menu;
+          }
+        }
 
         content: Adw.ViewStack stack {
           Adw.ViewStackPage {
@@ -51,13 +59,30 @@ template $IntakeWindow: Adw.ApplicationWindow {
     Adw.NavigationPage {
       tag: "food";
       title: _("Food");
+
       child: $IntakeFoodPage {};
     }
 
     Adw.NavigationPage {
       tag: "activity";
       title: _("Activities");
+
       child: $IntakeActivityPage {};
+    }
+
+    Adw.NavigationPage {
+      tag: "food-add";
+      title: _("Add Food");
+
+      child: $IntakeFoodAddPage {};
+    }
+
+    Adw.NavigationPage {
+      tag: "food-scan";
+      title: _("Scan Barcode");
+
+      child: $IntakeFoodScanPage {};
     }
   };
 }
+

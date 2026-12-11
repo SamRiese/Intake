@@ -4,10 +4,13 @@
     <file preprocess="xml-stripblanks">intake-window.ui</file>
     <file preprocess="xml-stripblanks">views/nutrition/intake-nutrition-view.ui</file>
     <file preprocess="xml-stripblanks">views/nutrition/intake-food-page.ui</file>
+    <file preprocess="xml-stripblanks">views/nutrition/intake-food-add-page.ui</file>
+    <file preprocess="xml-stripblanks">views/nutrition/intake-food-scan-page.ui</file>
     <file preprocess="xml-stripblanks">views/nutrition/intake-food-edit-dialog.ui</file>
     <file preprocess="xml-stripblanks">views/nutrition/intake-activity-page.ui</file>
     <file preprocess="xml-stripblanks">views/nutrition/intake-activity-add-dialog.ui</file>
     <file preprocess="xml-stripblanks">views/progress/intake-progress-view.ui</file>
     <file preprocess="xml-stripblanks">views/profile/intake-profile-view.ui</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/qr-code-symbolic.svg">../data/icons/hicolor/scalable/actions/qr-code-symbolic.svg</file>
   </gresource>
 </gresources>

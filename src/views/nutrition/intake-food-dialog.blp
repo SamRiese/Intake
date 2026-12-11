@@ -1,0 +1,91 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeFoodDialog: Adw.Dialog {
+  content-width: 600;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.SpinRow amount_row {
+          title: _("Amount");
+          digits: 0;
+          notify::value => $on_amount_changed();
+
+          adjustment: Adjustment {
+            lower: 1;
+            upper: 50;
+            step-increment: 1;
+            value: 1;
+          };
+        }
+
+        Adw.ActionRow unit_row {
+          title: _("Unit");
+
+          [suffix]
+          Adw.ToggleGroup unit_group {
+            valign: center;
+            active-name: "servings";
+            notify::active-name => $on_unit_changed();
+
+            Adw.Toggle {
+              name: "servings";
+              label: _("Servings");
+            }
+
+            Adw.Toggle {
+              name: "grams";
+              label: _("Grams");
+            }
+          }
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Details");
+
+        Adw.ActionRow kcal_row {
+          title: _("Calories");
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow carbs_row {
+          title: _("Carbs");
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow protein_row {
+          title: _("Protein");
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow fat_row {
+          title: _("Fat");
+
+          styles [
+            "property",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.ButtonRow action_row {
+          activated => $on_action_row_activated();
+        }
+      }
+    };
+  };
+}

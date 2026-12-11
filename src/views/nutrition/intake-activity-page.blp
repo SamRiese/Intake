@@ -12,62 +12,35 @@ template $IntakeActivityPage: Adw.Bin {
       child: Adw.Clamp {
         maximum-size: 1280;
 
-        child: Box {
-          orientation: vertical;
-          spacing: 12;
+        child: ListBox activity_list {
+          selection-mode: none;
+          valign: start;
+          margin-top: 12;
+          margin-bottom: 12;
           margin-start: 12;
           margin-end: 12;
 
-          Box {
-            orientation: vertical;
-            halign: center;
+          styles [
+            "boxed-list",
+          ]
 
-            Label total_label {
-              label: "994";
-              margin-top: 12;
+          Adw.ActionRow {
+            title: "Running";
+            subtitle: "400 kcal";
 
-              styles [
-                "title-1",
-                "numeric",
-              ]
-            }
-
-            Label {
-              label: _("kcal burned");
-              margin-bottom: 12;
+            [suffix]
+            Button {
+              icon-name: "user-trash-symbolic";
+              tooltip-text: _("Edit");
+              clicked => $on_remove_button_clicked();
+              valign: center;
 
               styles [
-                "caption",
-                "dimmed",
+                "flat",
               ]
             }
           }
-
-          ListBox activity_list {
-            selection-mode: none;
-
-            styles [
-              "boxed-list",
-            ]
-
-            Adw.ActionRow {
-              title: "Running";
-              subtitle: "400 kcal";
-
-              [suffix]
-              Button {
-                icon-name: "user-trash-symbolic";
-                tooltip-text: _("Edit");
-                clicked => $on_remove_button_clicked();
-                valign: center;
-
-                styles [
-                  "flat",
-                ]
-              }
-            }
-          }
-        };
+        }
       };
     };
 

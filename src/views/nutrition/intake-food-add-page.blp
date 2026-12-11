@@ -1,0 +1,85 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $IntakeFoodAddPage: Adw.Bin {
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 1280;
+
+        child: Box {
+          orientation: vertical;
+          valign: start;
+          margin-top: 12;
+          margin-bottom: 12;
+          margin-start: 12;
+          margin-end: 12;
+          spacing: 12;
+
+          Box {
+            spacing: 6;
+
+            SearchEntry search_entry {
+              hexpand: true;
+              placeholder-text: _("Search food");
+            }
+
+            Button {
+              icon-name: "qr-code-symbolic";
+              tooltip-text: _("Scan Barcode");
+              action-name: "navigation.push";
+              action-target: "'food-scan'";
+
+              styles [
+                "flat",
+              ]
+            }
+          }
+
+          Box {
+            orientation: vertical;
+            spacing: 6;
+
+            Label result_label {
+              label: _("Recent/Result");
+              halign: start;
+
+              styles [
+                "heading",
+              ]
+            }
+
+            ListBox result_list {
+              selection-mode: none;
+
+              styles [
+                "boxed-list",
+              ]
+
+              Adw.ActionRow {
+                title: "FooBar Food 1";
+                subtitle: "200 kcal";
+
+                [suffix]
+                Button {
+                  icon-name: "list-add-symbolic";
+                  tooltip-text: _("Add Food");
+                  valign: center;
+
+                  styles [
+                    "flat",
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
